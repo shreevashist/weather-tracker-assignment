@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>⛅ Async Weather Tracker</title>
+ 
+  
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+ 
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+ 
+
+<header>
+  <div class="logo"><span>⛅</span> Async Weather Tracker</div>
+  <div class="subtitle">Web Dev II · Assignment 2 · Vanilla JS + Fetch API</div>
+</header>
+ 
+<div class="main-grid">
+ 
+
+  <div class="card">
+    <div class="card-label">Search City</div>
+ 
+    <div class="search-row">
+      <input
+        type="text"
+        id="cityInput"
+        placeholder="e.g. Delhi, London, Tokyo"
+        autocomplete="off"
+      />
+      <button class="search-btn" id="searchBtn" onclick="handleSearch()">
+        <span id="btnIcon">🔍</span>
+        <span id="btnText">Search</span>
+      </button>
+    </div>
+ 
+    
+    <div class="error-msg" id="errorMsg">
+      <span>⚠️</span>
+      <span id="errorText">City not found.</span>
+    </div>
+ 
+    
+    <div class="card-label" style="margin-top: 1.2rem;">Search History</div>
+    <div class="history-chips" id="historyChips">
+      <span class="no-history">No recent searches yet.</span>
+    </div>
+  </div>
+ 
+  
+  <div class="card">
+    <div class="card-label">Weather Info</div>
+ 
+    
+    <div class="weather-placeholder" id="weatherPlaceholder">
+      <span class="big-icon">🌍</span>
+      Enter a city name to get live weather data.
+    </div>
+ 
+    
+    <div class="weather-info" id="weatherInfo">
+      <div class="city-header">
+        <div class="city-name" id="wCity">—</div>
+        <div class="country-tag" id="wCountry">—</div>
+      </div>
+      <div class="temp-display" id="wTemp">—°C</div>
+      <div class="weather-desc" id="wDesc">—</div>
+ 
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Humidity</div>
+          <div class="stat-value" id="wHumidity">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Wind Speed</div>
+          <div class="stat-value" id="wWind">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Feels Like</div>
+          <div class="stat-value" id="wFeels">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Visibility</div>
+          <div class="stat-value" id="wVisibility">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  
+  <div class="card console-card">
+    <div class="card-label">Console – Event Loop</div>
+    <div class="console-box" id="consoleBox">
+      <div class="log-line log-sync">
+        <div class="log-dot"></div>
+        <span class="log-text">
+          <span class="log-tag">[SYNC] </span>App initialized. Waiting for user input…
+        </span>
+      </div>
+    </div>
+  </div>
+ 
+</div>
+ 
+
+<footer>OpenWeatherMap API · Vanilla JS · Local Storage · Async/Await · Event Loop</footer>
+ 
+ 
+
+<script>
